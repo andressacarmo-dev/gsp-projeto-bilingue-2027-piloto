@@ -31,7 +31,7 @@
       const panel = week.querySelector('.lesson-plan-panel');
       const steps = panel?.querySelector('.lesson-steps');
       const metadata = panel?.querySelector('.lesson-plan-meta');
-      if (!panel || !steps || !metadata || !M[n]) return;
+      if (!panel || !steps || !metadata || !M[n] || panel.dataset.preserveDetailed === 'true') return;
       const title = text(week.querySelector('h3'));
       const objective = extract(week, 'Objetivo') || 'participar da experiência da semana com apoio visual e interação guiada';
       const language = extract(week, 'Linguagem') || 'a linguagem da semana';
