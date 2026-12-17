@@ -14,7 +14,7 @@ function el(tag, className, html) {
 }
 
 async function init() {
-  const response = await fetch('data.json?v=20261217-level3-term3-play-together-kit-v5');
+  const response = await fetch('data.json?v=20261217-level4-term1-kind-classroom-kit-v1');
   const data = await response.json();
 
   $('#portal-title').textContent = data.portal.title;
