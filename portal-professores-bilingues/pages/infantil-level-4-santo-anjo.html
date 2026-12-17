@@ -951,8 +951,6 @@
     cards.forEach((card, index) => {
       const status = card.querySelector('.project-status');
       if (status) status.textContent = `Projeto completo · T${index + 1}`;
-      const summary = card.querySelector('p:last-of-type');
-      if (summary && index > 0) summary.textContent = index === 1 ? 'Book B · Units 4–6. Planejamento completo de 12 semanas, com lesson plans e evidências para famílias.' : 'Book C · Units 7–9. Planejamento completo de 12 semanas, com lesson plans e evidências para famílias.';
       if (!card.querySelector('.project-actions')) {
         const actions = document.createElement('div'); actions.className = 'project-actions';
         actions.innerHTML = `<a href="${destinations[index]}">Abrir projeto</a>`; card.append(actions);
