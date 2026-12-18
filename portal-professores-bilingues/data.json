@@ -171,12 +171,12 @@
         {
           "name": "Level 2",
           "stage": "Finalizado: matriz anual, progressão, avaliação global GSP, estratégias pedagógicas e geradores de report card.",
-          "localHtml": "pages/infantil-level-2-ey2.html",
+          "localHtml": "pages/infantil-level-2-ey2.html?v=20261218-level2-simplification-v1",
           "resources": [
             {
               "type": "Página do portal",
               "label": "Abrir matriz anual Level 2 / EY2",
-              "url": "pages/infantil-level-2-ey2.html"
+              "url": "pages/infantil-level-2-ey2.html?v=20261218-level2-simplification-v1"
             },
             {
               "label": "Ready, Set, Grow! Level 2 — recursos oficiais",
