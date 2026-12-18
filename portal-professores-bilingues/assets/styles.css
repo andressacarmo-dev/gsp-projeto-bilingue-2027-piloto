@@ -465,6 +465,12 @@ ul { padding-left: 18px; color: var(--muted); }
   font-size: clamp(20px, 2.4vw, 28px);
   letter-spacing: -.04em;
 }
+
+.level-card .level-card-suffix {
+  font-size: .72em;
+  font-weight: 700;
+  white-space: nowrap;
+}
 .level-card.active {
   background: linear-gradient(135deg, #ffffff, #e9fff2);
   border-color: rgba(46,157,120,.26);

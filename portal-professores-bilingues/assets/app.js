@@ -96,8 +96,11 @@ function renderSegments(segments) {
       const tag = hasLink ? 'a' : 'article';
       const href = hasLink ? ` href="${discipline.localHtml}"` : '';
       const classes = `level-card ${hasLink ? 'active' : 'coming'}`;
+      const cardName = discipline.name === 'Level 4 (Santo Anjo)'
+        ? 'Level 4 <span class="level-card-suffix">(Santo Anjo)</span>'
+        : discipline.name;
       return `<${tag} class="${classes}"${href}${hasLink ? ' target="_blank" rel="noopener"' : ''} aria-label="${discipline.name}">
-        <strong>${discipline.name}</strong>
+        <strong>${cardName}</strong>
       </${tag}>`;
     }).join('');
 
