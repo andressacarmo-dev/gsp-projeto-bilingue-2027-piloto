@@ -159,6 +159,18 @@
           ]
         },
         {
+          "name": "Pre-K 2",
+          "stage": "Matriz anual e três projetos trimestrais para crianças pequenas: Colours, Toys e Animals.",
+          "localHtml": "pages/infantil-pre-k2.html?v=20261218-prek2-full-page-v1",
+          "resources": [
+            {
+              "type": "Página do portal",
+              "label": "Abrir matriz anual Pre-K 2",
+              "url": "pages/infantil-pre-k2.html?v=20261218-prek2-full-page-v1"
+            }
+          ]
+        },
+        {
           "name": "Level 1",
           "stage": "Finalizado: matriz anual, progressão, avaliação global GSP, estratégias pedagógicas e geradores de report card.",
           "localHtml": "pages/infantil-level-1-ey1.html?v=20261218-level1-simplification-v3",
