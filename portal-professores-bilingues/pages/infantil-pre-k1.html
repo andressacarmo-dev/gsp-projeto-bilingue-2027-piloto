@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+
+<!-- portal-version: 20261218-prek1-architecture-v1 -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Infantil · Level 1 · Matriz anual · Portal dos Professores Bilíngues</title>
+<meta content="Matriz anual pedagógica para professores bilíngues: Ready, Set, Grow! Level 1 e Let’s Explore Level 1." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="../assets/styles.css" rel="stylesheet"/>
+<style>
+    body { background:#f8f5ef; }
+    .matrix-hero { color:white; background: radial-gradient(circle at 82% 18%, rgba(255,255,255,.16), transparent 28%), linear-gradient(135deg, rgba(7,27,79,.98), rgba(30,85,179,.90)), repeating-linear-gradient(45deg, rgba(200,16,46,.38) 0 16px, transparent 16px 54px); padding:18px clamp(18px,4vw,64px) 54px; }
+    .matrix-hero .topbar { max-width:1180px; margin:0 auto; }
+    .matrix-hero .brand-mark { width:42px; height:28px; border-radius:6px; background:none; box-shadow:0 8px 18px rgba(0,0,0,.18); overflow:hidden; display:inline-flex; }
+    .matrix-hero .brand-mark img { width:100%; height:100%; object-fit:cover; display:block; }
+    .matrix-hero-grid { max-width:1180px; margin:48px auto 0; display:grid; grid-template-columns:minmax(0,1.1fr) minmax(300px,.9fr); gap:clamp(24px,5vw,60px); align-items:center; }
+    .matrix-hero h1 { font-size:clamp(36px,6vw,72px); }
+    .matrix-card { background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.24); border-radius:28px; padding:24px; box-shadow:var(--shadow); backdrop-filter:blur(16px); }
+    .matrix-card li { margin:8px 0; color:rgba(255,255,255,.86); }
+    .breadcrumb { max-width:1180px; margin:28px auto 20px; color:var(--muted); font-size:14px; font-weight:700; }
+    .breadcrumb a { color:var(--royal); text-decoration:none; }
+    .anchor-months { max-width:1180px; margin:0 auto 32px; display:flex; flex-wrap:wrap; gap:8px; }
+    .anchor-months a { text-decoration:none; color:var(--navy); background:white; border:1px solid var(--line); padding:9px 12px; border-radius:999px; font-weight:800; font-size:13px; box-shadow:0 10px 24px rgba(7,27,79,.06); }
+    .teacher-note, .standard-box { background:white; border:1px solid var(--line); border-radius:28px; padding:clamp(22px,4vw,36px); box-shadow:0 14px 38px rgba(7,27,79,.08); }
+    .standard-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+    .standard-grid article { border-radius:22px; padding:20px; background:#f7f9ff; border:1px solid rgba(30,85,179,.12); }
+    .standard-grid article:nth-child(2) { background:#fff8f2; border-color:rgba(200,16,46,.12); }
+    .standard-grid article:nth-child(3) { background:#f4fbf5; border-color:rgba(46,157,120,.14); }
+    .standard-grid article:nth-child(4) { background:#fffaf0; border-color:rgba(242,183,5,.18); }
+    .month-list { display:grid; gap:22px; }
+    .month-card { background:white; border:1px solid var(--line); border-radius:30px; overflow:hidden; box-shadow:0 16px 44px rgba(7,27,79,.09); }
+
+    .matrix-subheading { max-width:1180px; margin:30px auto 16px; background:white; border:1px solid var(--line); border-radius:24px; padding:22px; box-shadow:0 12px 34px rgba(7,27,79,.06); }
+    .matrix-subheading h3 { margin:0 0 8px; color:var(--navy); font-size:clamp(22px,3vw,32px); line-height:1.08; text-wrap:balance; }
+    .matrix-subheading p { margin:0; color:var(--muted); }
+    .matrix-subheading .school-tag { display:inline-flex; margin-bottom:10px; padding:6px 10px; border-radius:999px; background:#eef4ff; color:var(--royal); font-size:11px; font-weight:900; text-transform:uppercase; letter-spacing:.08em; }
+    .matrix-subheading.santo-anjo .school-tag { background:#fff3df; color:#9a4d00; }
+    .anchor-months.santo-anjo a { background:#fff8f0; border-color:rgba(226,124,18,.24); color:#8a4300; }
+    .month-card.santo-anjo { border-color:rgba(226,124,18,.22); }
+    .month-card.santo-anjo .month-top,
+    .month-card.santo-anjo.accordion-month.is-collapsed .month-top { background:linear-gradient(135deg,#8a4300,#e27c12); }
+    .month-card.santo-anjo .matrix-grid h4 { color:#c45f00; }
+    .month-card.santo-anjo .matrix-grid div { background:#fffaf4; border-color:rgba(226,124,18,.16); }
+
+    .month-card.accordion-month .month-top { cursor:pointer; position:relative; grid-template-columns:150px 1fr auto; }
+    .month-card.accordion-month .month-top:focus { outline:4px solid rgba(30,85,179,.28); outline-offset:-4px; }
+    .month-toggle { border:1px solid rgba(255,255,255,.50); background:rgba(255,255,255,.16); color:white; border-radius:999px; padding:9px 12px; font-weight:900; font-size:12px; text-transform:uppercase; letter-spacing:.08em; white-space:nowrap; }
+    .month-card.accordion-month.is-collapsed .month-focus,
+    .month-card.accordion-month.is-collapsed .matrix-grid { display:none; }
+    .month-card.accordion-month.is-collapsed { box-shadow:0 10px 26px rgba(7,27,79,.06); }
+    .month-card.accordion-month.is-collapsed .month-top { background:linear-gradient(135deg,var(--navy),var(--royal)); }
+    .accordion-help { max-width:1180px; margin:0 auto 22px; background:#fff8f2; border-left:6px solid var(--red); border-radius:20px; padding:16px 18px; color:var(--ink); box-shadow:0 10px 26px rgba(7,27,79,.06); }
+
+    .month-top { display:grid; grid-template-columns:150px 1fr; gap:16px; align-items:center; background:linear-gradient(135deg,var(--navy),var(--royal)); color:white; padding:18px 22px; }
+    .month-top span { font-weight:900; font-size:22px; }
+    .month-top strong { font-size:18px; }
+    .month-focus { margin:0; padding:20px 22px 0; color:var(--ink); font-weight:650; }
+    .matrix-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; padding:20px 22px 24px; }
+    .matrix-grid div { background:#fbfcff; border:1px solid var(--line); border-radius:18px; padding:16px; }
+    .matrix-grid h4 { margin:0 0 8px; color:var(--red); text-transform:uppercase; letter-spacing:.08em; font-size:12px; }
+    .matrix-grid p { margin:0; color:var(--muted); }
+    .routine-strip { display:grid; grid-template-columns:repeat(5,1fr); gap:12px; }
+    .routine-strip article { background:white; border:1px solid var(--line); border-top:5px solid var(--red); border-radius:20px; padding:18px; box-shadow:0 12px 30px rgba(7,27,79,.07); }
+    .rubric-table { width:100%; border-collapse:collapse; background:white; border-radius:24px; overflow:hidden; box-shadow:0 12px 34px rgba(7,27,79,.08); }
+    .rubric-table th { background:var(--navy); color:white; text-align:left; padding:15px; }
+    .rubric-table td { border-bottom:1px solid var(--line); padding:15px; vertical-align:top; }
+    .rubric-table tr:last-child td { border-bottom:0; }
+    .materials-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+    .material-card { background:white; border:1px solid var(--line); border-radius:24px; padding:22px; box-shadow:0 12px 34px rgba(7,27,79,.08); }
+    .material-card a { display:inline-flex; margin-top:10px; color:var(--royal); font-weight:900; text-decoration:none; }
+    .note-box { background:#fff8f2; border-left:6px solid var(--red); border-radius:22px; padding:22px; color:var(--ink); }
+
+
+    /* Heading hygiene: same compact title pattern used in Fundamental 1. */
+    .section-heading { max-width:100%; }
+    .section-heading.compact { max-width:100%; }
+    .section-heading h2,
+    #gerador-report-card .note-box h2 { max-width:100%; text-wrap:balance; line-height:1.04; font-size:clamp(26px,3.2vw,42px); }
+    .quarter-card h3,
+    .project-card h3,
+    .strategy-card h3,
+    .report-card h3,
+    .material-card h3,
+    .progression-group-title,
+    .report-calendar-title { text-wrap:balance; line-height:1.12; }
+    @media (max-width:640px) {
+      .section-heading h2,
+      #gerador-report-card .note-box h2 { font-size:clamp(24px,7vw,30px); letter-spacing:-.035em; }
+      .section-heading { margin-bottom:20px; }
+      .quarter-card h3,.project-card h3,.strategy-card h3,.report-card h3,.material-card h3 { font-size:19px; }
+      #gerador-report-card .note-box h2:before { width:34px; height:34px; border-radius:12px; }
+    }
+
+    .quarter-grid, .project-grid, .strategy-grid, .report-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+    .bimester-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; margin-bottom:22px; }
+    .progression-group-title { margin:22px 0 12px; color:var(--navy); font-size:18px; }
+    .quarter-card, .project-card, .strategy-card, .report-card { background:white; border:1px solid var(--line); border-radius:24px; padding:22px; box-shadow:0 12px 34px rgba(7,27,79,.08); }
+    .quarter-card { border-top:6px solid var(--royal); }
+    .project-card { border-top:6px solid var(--red); }
+    .strategy-card { border-top:6px solid #f2b705; }
+    .report-card { border-top:6px solid #2e9d78; }
+    .quarter-card h3, .project-card h3, .strategy-card h3, .report-card h3 { margin-bottom:10px; }
+    .quarter-card ul, .project-card ul, .strategy-card ul, .report-card ul { margin:10px 0 0 18px; padding:0; color:var(--muted); }
+    .deeper-box { background:linear-gradient(135deg,#ffffff,#f4fbf5); border:1px solid var(--line); border-radius:30px; padding:clamp(22px,4vw,36px); box-shadow:0 16px 44px rgba(7,27,79,.08); }
+    .deeper-principles { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:18px; }
+    .deeper-principles article { background:white; border:1px solid var(--line); border-top:6px solid #2e9d78; border-radius:22px; padding:20px; box-shadow:0 12px 30px rgba(7,27,79,.06); }
+    .project-card.featured { border-top-color:#2e9d78; background:linear-gradient(180deg,#ffffff,#f4fbf5); }
+    .project-status { display:inline-flex; margin-bottom:10px; padding:6px 10px; border-radius:999px; background:#e8f7ef; color:#0f6f4d; font-size:11px; font-weight:900; text-transform:uppercase; letter-spacing:.08em; }
+    .project-actions { margin-top:16px; display:flex; flex-wrap:wrap; gap:10px; }
+    .project-actions a { display:inline-flex; align-items:center; justify-content:center; padding:10px 14px; border-radius:999px; background:var(--navy); color:white; text-decoration:none; font-weight:900; font-size:13px; }
+    .project-actions a.secondary { background:white; color:var(--navy); border:1px solid var(--line); }
+    .project-end-actions { justify-content:center; margin-top:22px; padding-top:18px; border-top:1px solid var(--line); }
+    .project-end-actions a { background:var(--red); }
+    .pbl-project { background:white; border:1px solid var(--line); border-radius:32px; padding:clamp(22px,4vw,38px); box-shadow:0 18px 52px rgba(7,27,79,.10); }
+    .pbl-hero { background:radial-gradient(circle at 92% 12%,rgba(255,255,255,.24),transparent 26%), linear-gradient(135deg,#0f6f4d,#2e9d78 58%,#74c947); color:white; border-radius:28px; padding:clamp(22px,4vw,36px); margin-bottom:22px; }
+    .accordion-project .pbl-hero { cursor:pointer; position:relative; }
+    .accordion-project .pbl-hero:focus { outline:4px solid rgba(46,157,120,.26); outline-offset:4px; }
+    .project-toggle { display:inline-flex; align-items:center; justify-content:center; margin-top:14px; padding:9px 13px; border-radius:999px; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.42); color:white; font-weight:900; font-size:12px; text-transform:uppercase; letter-spacing:.08em; }
+    .accordion-project.is-collapsed { display:none; }
+    .accordion-project.is-collapsed .pbl-hero { margin-bottom:0; padding:18px 22px; display:grid; grid-template-columns:1fr auto; gap:12px; align-items:center; }
+    .accordion-project.is-collapsed .pbl-hero p:not(.eyebrow),
+    .accordion-project.is-collapsed .pbl-meta,
+    .accordion-project.is-collapsed .project-actions { display:none; }
+    .accordion-project.is-collapsed .pbl-hero h2 { margin:0; font-size:clamp(22px,3vw,34px); }
+    .accordion-project.is-collapsed .pbl-hero .eyebrow { margin:0 0 4px; }
+    .accordion-project.is-collapsed .project-toggle { margin-top:0; justify-self:end; }
+    .accordion-project.is-collapsed .pbl-grid,
+    .accordion-project.is-collapsed > .pbl-card { display:none; }
+    @media (max-width:900px) { .accordion-project.is-collapsed .pbl-hero { grid-template-columns:1fr; } .accordion-project.is-collapsed .project-toggle { justify-self:start; } }
+    .pbl-hero h2 { color:white; font-size:clamp(28px,4vw,46px); margin:6px 0 10px; }
+    .pbl-hero p { color:rgba(255,255,255,.88); max-width:920px; }
+    .pbl-meta { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-top:18px; }
+    .pbl-meta div { background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.24); border-radius:18px; padding:14px; }
+    .pbl-meta strong { display:block; color:white; font-size:12px; text-transform:uppercase; letter-spacing:.08em; margin-bottom:4px; }
+    .pbl-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+    .pbl-card { background:#fbfcff; border:1px solid var(--line); border-radius:24px; padding:22px; }
+    .pbl-card h3 { color:var(--navy); margin-bottom:10px; }
+    .pbl-card ul, .pbl-card ol { margin:10px 0 0 20px; padding:0; color:var(--muted); }
+    .pbl-card li { margin:6px 0; }
+    .pbl-week { border-left:6px solid #2e9d78; background:#f4fbf5; }
+    .lesson-plan-toggle { margin-top:16px; display:inline-flex; align-items:center; justify-content:center; border:0; border-radius:999px; background:#245B52; color:white; padding:10px 14px; font-family:inherit; font-weight:900; font-size:13px; cursor:pointer; }
+    .lesson-plan-toggle:focus { outline:4px solid rgba(46,157,120,.28); outline-offset:3px; }
+    .lesson-plan-panel { margin-top:16px; border:1px solid rgba(46,157,120,.24); border-radius:20px; background:white; padding:18px; box-shadow:0 10px 26px rgba(7,27,79,.06); }
+    .lesson-plan-panel[hidden] { display:none; }
+    .lesson-plan-panel h4 { color:#245B52; margin:0 0 8px; font-size:20px; }
+    .lesson-plan-meta { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin:12px 0 14px; }
+    .lesson-plan-meta div { border:1px solid #e7ece8; border-radius:14px; background:#fbfcff; padding:12px; color:#38546B; }
+    .lesson-plan-meta > div > strong { display:block; color:#245B52; margin-bottom:4px; }
+    .lesson-steps { display:grid; grid-template-columns:1fr; gap:10px; margin-top:12px; }
+    .lesson-step { border:1px solid #e7ece8; border-left:5px solid #2e9d78; border-radius:16px; background:#fbfffc; padding:14px 16px; min-width:0; }
+    .lesson-step h5 { color:#071B4F; font-size:15px; margin:0 0 8px; }
+    .lesson-step p { margin:0; color:var(--muted); line-height:1.45; }
+    .family-evidence { margin-top:14px; border-left:5px solid #F9791F; border-radius:16px; background:#fff7ec; padding:14px 16px; color:#6d3a00; }
+    .family-evidence h5 { margin:0 0 8px; color:#a75300; font-size:15px; }
+    .family-evidence ul { margin-top:8px; }
+    .pbl-rubric { width:100%; border-collapse:collapse; margin-top:10px; background:white; border-radius:18px; overflow:hidden; }
+    .pbl-card { min-width:0; overflow:hidden; }
+    .pbl-card table { max-width:100%; }
+    .pbl-rubric { table-layout:fixed; }
+    .pbl-rubric th, .pbl-rubric td { overflow-wrap:anywhere; word-break:normal; hyphens:auto; }
+    @media (max-width:700px) { .pbl-rubric { font-size:13px; } .pbl-rubric th, .pbl-rubric td { padding:10px 8px; } }
+
+    .pbl-rubric th { background:#0f6f4d; color:white; text-align:left; padding:12px; }
+    .pbl-rubric td { border-bottom:1px solid var(--line); padding:12px; vertical-align:top; }
+    .pbl-rubric tr:last-child td { border-bottom:0; }
+    @media (max-width:900px) { .deeper-principles,.pbl-meta,.pbl-grid { grid-template-columns:1fr; } }
+
+    .practice-box { background:linear-gradient(135deg,#fffaf0,#ffffff); border:1px solid var(--line); border-radius:30px; padding:clamp(22px,4vw,36px); box-shadow:0 16px 44px rgba(7,27,79,.08); }
+    .practice-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-top:18px; }
+    .practice-card { background:white; border:1px solid var(--line); border-radius:22px; padding:20px; box-shadow:0 12px 30px rgba(7,27,79,.06); }
+    .practice-card h3 { color:var(--navy); margin-bottom:10px; }
+    .practice-card ul, .practice-card ol { margin:10px 0 0 20px; color:var(--muted); }
+    .practice-card li { margin:6px 0; }
+    .practice-table { width:100%; border-collapse:collapse; background:white; border-radius:18px; overflow:hidden; margin-top:12px; }
+    .practice-table th { background:var(--navy); color:white; text-align:left; padding:12px; }
+    .practice-table td { border-bottom:1px solid var(--line); padding:12px; vertical-align:top; color:var(--muted); }
+    .practice-table tr:last-child td { border-bottom:0; }
+    .assessment-orientation { background:linear-gradient(135deg,#ffffff,#f7f9ff); border:1px solid var(--line); border-radius:30px; padding:clamp(22px,4vw,36px); box-shadow:0 16px 44px rgba(7,27,79,.08); }
+    @media (max-width:900px) { .practice-grid { grid-template-columns:1fr; } }
+    .assessment-box { background:linear-gradient(135deg,#ffffff,#f1f5ff); border:1px solid var(--line); border-radius:30px; padding:clamp(22px,4vw,36px); box-shadow:0 16px 44px rgba(7,27,79,.08); }
+    .assessment-columns { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:18px; }
+    .assessment-columns article { background:white; border:1px solid var(--line); border-radius:22px; padding:20px; }
+    .assessment-columns strong { display:inline-flex; color:var(--red); margin-bottom:8px; text-transform:uppercase; letter-spacing:.08em; font-size:12px; }
+    .school-report-group { margin-top:22px; }
+    .report-calendar-title { margin:34px 0 18px; color:var(--navy); }
+    .report-calendar-title:first-of-type { margin-top:18px; }
+    .school-report-title { margin:0 0 12px; color:#0f6f4d; font-size:18px; font-weight:900; text-align:center; }
+    .brand-report-grid { display:grid; grid-template-columns:repeat(4,minmax(180px,1fr)); gap:12px; margin:0 auto; max-width:980px; justify-content:center; }
+    .brand-report-grid.term-3 { grid-template-columns:repeat(3,minmax(180px,1fr)); max-width:740px; }
+    .brand-report-card { background:white; border:1px solid var(--line); border-radius:22px; padding:18px; min-height:150px; display:flex; flex-direction:column; justify-content:space-between; box-shadow:0 12px 30px rgba(7,27,79,.07); text-decoration:none; color:var(--ink); }
+    .brand-report-card strong { display:block; color:var(--navy); font-size:18px; margin-bottom:8px; }
+    .brand-report-card span { display:block; color:var(--muted); font-size:12px; }
+    .brand-report-card.disabled { opacity:.66; cursor:not-allowed; background:#f8fafc; }
+    .brand-report-card.active { border-top:6px solid var(--red); }
+    .brand-report-card.active:hover { transform:translateY(-2px); box-shadow:0 16px 38px rgba(7,27,79,.11); }
+    #gerador-relatorio-mensal .monthly-report-grid { grid-template-columns:repeat(5,minmax(0,1fr)); max-width:980px; }
+    #gerador-relatorio-mensal .brand-report-card { min-height:108px; padding:15px 14px; justify-content:center; }
+    #gerador-relatorio-mensal .brand-report-card strong { margin:0 0 3px; white-space:nowrap; }
+    #gerador-relatorio-mensal .brand-report-card span { font-size:13px; }
+    #gerador-relatorio-mensal .note-box h2 { color:var(--navy); font-size:clamp(24px,2.8vw,36px); letter-spacing:-.025em; line-height:1.08; white-space:nowrap; }
+    #gerador-relatorio-mensal .monthly-report-grid[data-monthly-report-school="Objetivo"] .brand-report-card.active { border-top-color:#1e55b3; }
+    #gerador-relatorio-mensal .monthly-report-grid[data-monthly-report-school="CCPA"] .brand-report-card.active { border-top-color:#c8102e; }
+    #gerador-relatorio-mensal .monthly-report-grid[data-monthly-report-school="CJA"] .brand-report-card.active { border-top-color:#f9791f; }
+    #gerador-relatorio-mensal .monthly-report-grid[data-monthly-report-school="Marupiara"] .brand-report-card.active { border-top-color:#7553b7; }
+    #gerador-relatorio-mensal .monthly-report-grid[data-monthly-report-school="Santo Anjo"] .brand-report-card.active { border-top-color:#e0a800; }
+    #gerador-report-card { position:relative; overflow:hidden; background:radial-gradient(circle at 88% 18%, rgba(255,255,255,.34), transparent 24%), linear-gradient(135deg,#0f7f55,#23a06f 48%,#74c947); border:0; box-shadow:0 24px 60px rgba(15,127,85,.28); }
+    #gerador-report-card:before { content:""; position:absolute; inset:16px; border:2px dashed rgba(255,255,255,.38); border-radius:24px; pointer-events:none; }
+    #gerador-report-card:after { content:"PDF"; position:absolute; right:26px; top:20px; color:rgba(255,255,255,.20); font-size:72px; font-weight:900; letter-spacing:.04em; transform:rotate(8deg); }
+    #gerador-report-card .note-box { position:relative; z-index:1; background:rgba(255,255,255,.92); border-left:0; border:2px solid rgba(255,255,255,.80); box-shadow:0 18px 42px rgba(7,27,79,.16); }
+    #gerador-report-card .note-box h2 { display:flex; align-items:center; gap:10px; color:#0f6f4d; font-size:clamp(26px,3vw,36px); margin-bottom:8px; }
+    #gerador-report-card .note-box h2:before { content:"📄"; display:inline-flex; align-items:center; justify-content:center; width:46px; height:46px; border-radius:16px; background:#dff7df; box-shadow:inset 0 0 0 2px rgba(35,160,111,.20); font-size:25px; }
+    #gerador-report-card .note-box p { color:#31564a; font-weight:600; max-width:920px; }
+    #gerador-report-card .brand-report-card { border:2px solid rgba(35,160,111,.14); box-shadow:0 14px 30px rgba(15,127,85,.13); }
+    #gerador-report-card .brand-report-card.active { border-top:0; background:linear-gradient(180deg,#ffffff,#efffed); outline:3px solid rgba(255,255,255,.78); box-shadow:0 18px 38px rgba(15,127,85,.22); }
+    #gerador-report-card .brand-report-card.active strong { color:#0f6f4d; }
+    #gerador-report-card .brand-report-card.disabled { background:rgba(255,255,255,.72); }
+    @media (max-width:900px) { .matrix-hero-grid,.standard-grid,.matrix-grid,.routine-strip,.materials-grid,.quarter-grid,.project-grid,.strategy-grid,.report-grid,.assessment-columns,.brand-report-grid,.lesson-plan-meta,.lesson-steps { grid-template-columns:1fr; } .brand-report-grid { max-width:520px; } #gerador-relatorio-mensal .note-box h2 { font-size:clamp(24px,7vw,30px); white-space:normal; } .month-card.accordion-month .month-top,.month-top { grid-template-columns:1fr; } .month-card.accordion-month .month-toggle { justify-self:flex-start; margin-top:4px; } }
+    @media (max-width:640px) { .bimester-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    #avaliacao-t1 .assessment-columns { grid-template-columns:repeat(4,minmax(0,1fr)); }
+    #avaliacao-t1 .assessment-columns article { padding:16px; }
+    #avaliacao-t1 .assessment-columns strong { font-size:11px; }
+  
+    .topbar { gap:18px; }
+    .nav-links { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:10px 14px; align-items:center; }
+    .nav-links a { white-space:nowrap; font-size:13px; }
+    @media (min-width:1100px) { .nav-links { flex-wrap:nowrap; gap:12px; } .nav-links a { font-size:12px; } }
+
+    .santo-anjo-progression-title { color:#9a4d00; }
+    .quarter-card.santo-anjo { border-top-color:#e27c12; background:linear-gradient(180deg,#fffaf4 0%,#ffffff 42%); }
+    .quarter-card.santo-anjo h3 { color:#8a4300; }
+
+    .project-driving-question { margin:12px 0 14px; padding:12px 14px; border-left:4px solid #3EA38E; border-radius:14px; background:#eef8f3; color:#245B52; font-weight:800; line-height:1.45; }
+    .project-driving-question strong { display:block; margin-bottom:3px; color:#0f6f4d; font-size:11px; text-transform:uppercase; letter-spacing:.08em; }
+    .project-culmination { margin:0 0 16px; padding:12px 14px; border-left:4px solid #F9791F; border-radius:14px; background:#fff7ec; color:#6d3a00; font-weight:800; line-height:1.45; }
+    .project-culmination strong { display:block; margin-bottom:3px; color:#a75300; font-size:11px; text-transform:uppercase; letter-spacing:.08em; }
+    .kit-visual { margin:16px 0 14px; border:1px solid #dce9e2; border-radius:16px; overflow:hidden; background:#fffdf8; }
+    .kit-visual img { display:block; width:100%; height:auto; }
+    .kit-visual figcaption { padding:10px 12px; font-size:13px; line-height:1.45; color:#45635a; background:#f4faf6; }
+
+    /* Progressão por term — cards largos, padrão Year 6 */
+    #progressao .bimester-grid,
+    #progressao .quarter-grid,
+    #progressao .trimester-grid,
+    #progressao .santo-anjo-progression-grid { display:grid; grid-template-columns:1fr; gap:16px; }
+    #progressao .quarter-card { width:100%; min-width:0; }
+</style>
+<script src="../assets/portal-access.js?v=20261113-light-school-access-v1"></script>
+</head>
+<link href="../assets/monthly-reports-navigation.css?v=20261113-school-month-navigation-v1" rel="stylesheet"/>
+<body>
+<header class="matrix-hero">
+<nav aria-label="Navegação da matriz Pre-K 1" class="topbar">
+<a aria-label="Voltar ao Portal dos Professores Bilíngues" class="brand" href="../index.html"><span aria-hidden="true" class="brand-mark flag-mark"><img alt="" src="../assets/icons/uk-flag.svg"/></span><span>Portal dos Professores Bilíngues</span></a>
+<div class="nav-links"><a href="#conduzir-deeper-learning">Apoio docente</a><a href="#projetos">Projetos</a><a href="#matriz">Matriz</a><a href="#progressao">Progressão</a><a href="#estrategias">Estratégias</a></div>
+</nav>
+<div class="matrix-hero-grid"><section><p class="eyebrow">Educação Infantil · matriz anual</p><h1>Pre-K 1</h1><p class="lead">Matriz de inglês para bebês de 0–1 ano: cinco encontros curtos por semana, com vínculo, música, movimento, exploração sensorial e escuta afetiva.</p><div class="hero-actions"><a class="btn primary" href="#projetos">Ver projetos</a><a class="btn ghost" href="#uso">Como usar</a><a class="btn ghost" href="#matriz">Matriz anual</a><a class="btn ghost" href="#materiais">Recursos e materiais</a></div></section><aside class="matrix-card"><h2>0–1 ano</h2><ul><li>Inglês vivido com corpo, afeto e rotina.</li><li>Cinco encontros breves por semana.</li><li>Sem expectativa de fala ou registro formal.</li><li>Escuta, olhar, gesto e escolha são evidências.</li></ul></aside></div></header>
+<main><div class="breadcrumb"><a href="../index.html#segmentos">Portal dos Professores</a> · Educação Infantil · Pre-K 1 · Matriz anual</div><section class="section teacher-note" id="uso"><div class="section-heading compact"><p class="eyebrow">Como usar esta matriz</p><h2>Inglês para bebês: vínculo antes de produção</h2></div><p>Use a matriz para organizar cinco encontros curtos por semana. O adulto modela, canta, narra e convida; o bebê participa pelo olhar, corpo, gesto, escolha, aproximação ou vocalização.</p></section><section class="section" id="conduzir-deeper-learning"><div class="section-heading"><p class="eyebrow">Apoio docente</p><h2>Como ensinar inglês no Pre-K 1</h2><p>Uma palavra, uma ação e uma experiência por vez. Repetição, previsibilidade e afeto são o currículo.</p></div><div class="strategy-grid"><article class="strategy-card"><h3>🎵 Música</h3><p>Usar refrões curtos e repetidos.</p></article><article class="strategy-card"><h3>🤲 Gesto</h3><p>Associar cada palavra a uma ação visível.</p></article><article class="strategy-card"><h3>🧸 Objeto real</h3><p>Oferecer estímulos seguros e concretos.</p></article><article class="strategy-card"><h3>🔁 Repetição</h3><p>Manter o mesmo vocabulário em vários momentos.</p></article></div></section><section class="section" id="rotina"><div class="section-heading"><p class="eyebrow">Rotina base</p><h2>Arquitetura de cada encontro</h2></div><div class="routine-strip"><article><h3>1. Hello</h3><p>Canção e acolhimento.</p></article><article><h3>2. Notice</h3><p>Olhar, ouvir ou apontar.</p></article><article><h3>3. Move</h3><p>Gesto, balanço ou deslocamento.</p></article><article><h3>4. Explore</h3><p>Objeto, textura ou imagem segura.</p></article><article><h3>5. Goodbye</h3><p>Canção breve e transição.</p></article></div></section><section class="section" id="rubrica"><div class="section-heading"><p class="eyebrow">Rubrica pedagógica</p><h2>Evidências de participação</h2><p>Não avaliar fala, acerto ou produto. Observar envolvimento e segurança progressiva.</p></div><table class="rubric-table"><thead><tr><th>Dimensão</th><th>Observar se o bebê...</th><th>Evidência</th></tr></thead><tbody><tr><td>Vínculo</td><td>aceita a rotina e a presença do adulto.</td><td>olhar, aproximação, conforto.</td></tr><tr><td>Escuta</td><td>reage a canção, voz ou palavra recorrente.</td><td>pausa, sorriso, movimento.</td></tr><tr><td>Exploração</td><td>olha, toca ou acompanha material seguro.</td><td>foto curta ou anotação.</td></tr><tr><td>Corpo</td><td>participa de gesto ou movimento.</td><td>ação observada.</td></tr></tbody></table></section><section class="section" id="progressao"><div class="section-heading"><p class="eyebrow">Progressão anual</p><h2>Pre-K 1 por Term</h2></div><div class="quarter-grid"><article class="quarter-card"><h3>Term 1 · Family</h3><p><strong>Foco:</strong> My Family Hello.</p><ul><li>Exposição breve e repetida ao tema.</li><li>Canções, gestos e exploração segura.</li><li>Participação sem expectativa de fala.</li></ul></article><article class="quarter-card"><h3>Term 2 · Animals</h3><p><strong>Foco:</strong> Little Animal Sounds.</p><ul><li>Exposição breve e repetida ao tema.</li><li>Canções, gestos e exploração segura.</li><li>Participação sem expectativa de fala.</li></ul></article><article class="quarter-card"><h3>Term 3 · Colours</h3><p><strong>Foco:</strong> Colour Peekaboo.</p><ul><li>Exposição breve e repetida ao tema.</li><li>Canções, gestos e exploração segura.</li><li>Participação sem expectativa de fala.</li></ul></article></div></section><section class="section" id="projetos"><div class="section-heading"><p class="eyebrow">Projetos trimestrais</p><h2>Três experiências para viver o inglês</h2><p>Os projetos articulam rotina, música, movimento, exploração e uma pequena conexão afetiva com as famílias.</p></div><div class="project-grid"><article class="project-card featured project-menu-card"><span class="project-status">Projeto em arquitetura · T1</span><h3>My Family Hello</h3><p class="project-driving-question"><strong>Pergunta norteadora</strong>Who is in my family?</p><p class="project-culmination"><strong>Culminância para famílias</strong>Family Hello Circle + My Family Hello Card</p><p>Projeto sensorial, musical e corporal para bebês, com repetição afetiva, exploração segura e participação mediada pelo adulto.</p><div class="project-actions"><a href="#projeto-family">Abrir projeto</a></div></article><article class="project-card featured project-menu-card"><span class="project-status">Projeto em arquitetura · T2</span><h3>Little Animal Sounds</h3><p class="project-driving-question"><strong>Pergunta norteadora</strong>Which animal can we see, hear and move like?</p><p class="project-culmination"><strong>Culminância para famílias</strong>Animal Song Circle + Animal Sound Card</p><p>Projeto sensorial, musical e corporal para bebês, com repetição afetiva, exploração segura e participação mediada pelo adulto.</p><div class="project-actions"><a href="#projeto-animals">Abrir projeto</a></div></article><article class="project-card featured project-menu-card"><span class="project-status">Projeto em arquitetura · T3</span><h3>Colour Peekaboo</h3><p class="project-driving-question"><strong>Pergunta norteadora</strong>What colours can we notice around us?</p><p class="project-culmination"><strong>Culminância para famílias</strong>Colour Peekaboo Play + Colour Look-and-Find Card</p><p>Projeto sensorial, musical e corporal para bebês, com repetição afetiva, exploração segura e participação mediada pelo adulto.</p><div class="project-actions"><a href="#projeto-colours">Abrir projeto</a></div></article></div></section><section class="section pbl-project accordion-project is-collapsed" id="projeto-family"><div aria-expanded="false" class="pbl-hero" role="button" tabindex="0"><p class="eyebrow">Projeto trimestral · Pre-K 1 · T1</p><h2>My Family Hello</h2><p>Projeto de family para bebês de 0–1 ano. A experiência acontece em encontros muito curtos, repetitivos e mediadas pelo adulto, com música, olhar, gesto, movimento e exploração segura.</p><div class="pbl-meta"><div><strong>Duração</strong><span>12 semanas · 5 encontros por semana</span></div><div><strong>Tema</strong><span>Family</span></div><div><strong>Pergunta norteadora</strong><span>Who is in my family?</span></div><div><strong>Culminância</strong><span>Family Hello Circle + My Family Hello Card</span></div></div><span class="project-toggle">Abrir</span></div><div class="pbl-grid"><article class="pbl-card"><h3>Intencionalidade pedagógica</h3><p>Construir familiaridade afetiva com o inglês por meio de voz, rosto, gesto, repetição e brincadeira compartilhada. A participação pode ser olhar, aproximar-se, sorrir, vocalizar, mover-se, tocar com segurança ou recusar.</p></article><article class="pbl-card"><h3>O que as famílias devem conseguir ver</h3><ul><li>Segurança e prazer em participar das rotinas em inglês.</li><li>Reconhecimento gradual de sons, músicas, imagens e objetos.</li><li>Exploração corporal e sensorial mediada com cuidado.</li><li>Uma pequena experiência para repetir em casa sem obrigação de retorno.</li></ul></article><article class="pbl-card"><h3>Linguagem essencial</h3><p><strong>Input do adulto:</strong> family, mummy, daddy, baby, hello, bye.</p><p>O objetivo é exposição consistente; não há expectativa de repetição oral.</p></article><article class="pbl-card"><h3>Estrutura de aulas</h3><p>O Term terá <strong>60 lesson plans</strong>: 12 semanas × 5 encontros. Cada encontro seguirá o ciclo <strong>Hello · Notice · Move · Explore · Goodbye</strong>.</p><p>Os lesson plans serão construídos com a equipe, semana a semana.</p></article></div><div class="pbl-card" style="margin-top:16px"><h3>Estrutura trimestral do projeto</h3><table class="pbl-rubric"><thead><tr><th>Fase</th><th>Semanas</th><th>Foco</th><th>Materialização</th></tr></thead><tbody><tr><td>1. Welcome and bond</td><td>1–3</td><td>Canções de chegada, rosto/voz do adulto e repetição do tema.</td><td>Ritual de abertura e fotos/objetos do tema.</td></tr><tr><td>2. Notice and explore</td><td>4–6</td><td>Olhar, ouvir, tocar e mover com materiais seguros.</td><td>Fotos curtas e registro de interesse.</td></tr><tr><td>3. Move and repeat</td><td>7–9</td><td>Brincadeiras corporais, imitação e refrões repetidos.</td><td>Pequena coleção sensorial da turma.</td></tr><tr><td>4. Share gently</td><td>10–12</td><td>Retomada do repertório, encontro breve com famílias e atividade para casa.</td><td>Family Hello Circle + My Family Hello Card.</td></tr></tbody></table></div><div class="pbl-grid" style="margin-top:16px"><article class="pbl-card"><h3>Recursos necessários</h3><p>fotos seguras de família, espelhos inquebráveis, cartões grandes, músicas de colo.</p></article><article class="pbl-card"><h3>Rotina fixa semanal</h3><ul><li>Hello Song e acolhimento no colo/tapete.</li><li>Um estímulo principal por encontro.</li><li>Movimento ou gesto repetido.</li><li>Exploração segura e breve.</li><li>Goodbye Song e transição tranquila.</li></ul></article></div><div class="pbl-card" style="margin-top:16px"><h3>Planejamento de lesson plans</h3><p>As 12 semanas e as cinco aulas de cada semana serão detalhadas junto com a equipe pedagógica. Esta página já reserva a carga de <strong>60 encontros</strong> para o Term 1.</p></div></section><section class="section pbl-project accordion-project is-collapsed" id="projeto-animals"><div aria-expanded="false" class="pbl-hero" role="button" tabindex="0"><p class="eyebrow">Projeto trimestral · Pre-K 1 · T2</p><h2>Little Animal Sounds</h2><p>Projeto de animals para bebês de 0–1 ano. A experiência acontece em encontros muito curtos, repetitivos e mediadas pelo adulto, com música, olhar, gesto, movimento e exploração segura.</p><div class="pbl-meta"><div><strong>Duração</strong><span>12 semanas · 5 encontros por semana</span></div><div><strong>Tema</strong><span>Animals</span></div><div><strong>Pergunta norteadora</strong><span>Which animal can we see, hear and move like?</span></div><div><strong>Culminância</strong><span>Animal Song Circle + Animal Sound Card</span></div></div><span class="project-toggle">Abrir</span></div><div class="pbl-grid"><article class="pbl-card"><h3>Intencionalidade pedagógica</h3><p>Construir familiaridade afetiva com o inglês por meio de voz, rosto, gesto, repetição e brincadeira compartilhada. A participação pode ser olhar, aproximar-se, sorrir, vocalizar, mover-se, tocar com segurança ou recusar.</p></article><article class="pbl-card"><h3>O que as famílias devem conseguir ver</h3><ul><li>Segurança e prazer em participar das rotinas em inglês.</li><li>Reconhecimento gradual de sons, músicas, imagens e objetos.</li><li>Exploração corporal e sensorial mediada com cuidado.</li><li>Uma pequena experiência para repetir em casa sem obrigação de retorno.</li></ul></article><article class="pbl-card"><h3>Linguagem essencial</h3><p><strong>Input do adulto:</strong> cat, dog, bird, fish, animal, hello.</p><p>O objetivo é exposição consistente; não há expectativa de repetição oral.</p></article><article class="pbl-card"><h3>Estrutura de aulas</h3><p>O Term terá <strong>60 lesson plans</strong>: 12 semanas × 5 encontros. Cada encontro seguirá o ciclo <strong>Hello · Notice · Move · Explore · Goodbye</strong>.</p><p>Os lesson plans serão construídos com a equipe, semana a semana.</p></article></div><div class="pbl-card" style="margin-top:16px"><h3>Estrutura trimestral do projeto</h3><table class="pbl-rubric"><thead><tr><th>Fase</th><th>Semanas</th><th>Foco</th><th>Materialização</th></tr></thead><tbody><tr><td>1. Welcome and bond</td><td>1–3</td><td>Canções de chegada, rosto/voz do adulto e repetição do tema.</td><td>Ritual de abertura e fotos/objetos do tema.</td></tr><tr><td>2. Notice and explore</td><td>4–6</td><td>Olhar, ouvir, tocar e mover com materiais seguros.</td><td>Fotos curtas e registro de interesse.</td></tr><tr><td>3. Move and repeat</td><td>7–9</td><td>Brincadeiras corporais, imitação e refrões repetidos.</td><td>Pequena coleção sensorial da turma.</td></tr><tr><td>4. Share gently</td><td>10–12</td><td>Retomada do repertório, encontro breve com famílias e atividade para casa.</td><td>Animal Song Circle + Animal Sound Card.</td></tr></tbody></table></div><div class="pbl-grid" style="margin-top:16px"><article class="pbl-card"><h3>Recursos necessários</h3><p>fantoches, figuras grandes, livros cartonados, chocalhos e músicas de animais.</p></article><article class="pbl-card"><h3>Rotina fixa semanal</h3><ul><li>Hello Song e acolhimento no colo/tapete.</li><li>Um estímulo principal por encontro.</li><li>Movimento ou gesto repetido.</li><li>Exploração segura e breve.</li><li>Goodbye Song e transição tranquila.</li></ul></article></div><div class="pbl-card" style="margin-top:16px"><h3>Planejamento de lesson plans</h3><p>As 12 semanas e as cinco aulas de cada semana serão detalhadas junto com a equipe pedagógica. Esta página já reserva a carga de <strong>60 encontros</strong> para o Term 2.</p></div></section><section class="section pbl-project accordion-project is-collapsed" id="projeto-colours"><div aria-expanded="false" class="pbl-hero" role="button" tabindex="0"><p class="eyebrow">Projeto trimestral · Pre-K 1 · T3</p><h2>Colour Peekaboo</h2><p>Projeto de colours para bebês de 0–1 ano. A experiência acontece em encontros muito curtos, repetitivos e mediadas pelo adulto, com música, olhar, gesto, movimento e exploração segura.</p><div class="pbl-meta"><div><strong>Duração</strong><span>12 semanas · 5 encontros por semana</span></div><div><strong>Tema</strong><span>Colours</span></div><div><strong>Pergunta norteadora</strong><span>What colours can we notice around us?</span></div><div><strong>Culminância</strong><span>Colour Peekaboo Play + Colour Look-and-Find Card</span></div></div><span class="project-toggle">Abrir</span></div><div class="pbl-grid"><article class="pbl-card"><h3>Intencionalidade pedagógica</h3><p>Construir familiaridade afetiva com o inglês por meio de voz, rosto, gesto, repetição e brincadeira compartilhada. A participação pode ser olhar, aproximar-se, sorrir, vocalizar, mover-se, tocar com segurança ou recusar.</p></article><article class="pbl-card"><h3>O que as famílias devem conseguir ver</h3><ul><li>Segurança e prazer em participar das rotinas em inglês.</li><li>Reconhecimento gradual de sons, músicas, imagens e objetos.</li><li>Exploração corporal e sensorial mediada com cuidado.</li><li>Uma pequena experiência para repetir em casa sem obrigação de retorno.</li></ul></article><article class="pbl-card"><h3>Linguagem essencial</h3><p><strong>Input do adulto:</strong> red, blue, yellow, colour, look.</p><p>O objetivo é exposição consistente; não há expectativa de repetição oral.</p></article><article class="pbl-card"><h3>Estrutura de aulas</h3><p>O Term terá <strong>60 lesson plans</strong>: 12 semanas × 5 encontros. Cada encontro seguirá o ciclo <strong>Hello · Notice · Move · Explore · Goodbye</strong>.</p><p>Os lesson plans serão construídos com a equipe, semana a semana.</p></article></div><div class="pbl-card" style="margin-top:16px"><h3>Estrutura trimestral do projeto</h3><table class="pbl-rubric"><thead><tr><th>Fase</th><th>Semanas</th><th>Foco</th><th>Materialização</th></tr></thead><tbody><tr><td>1. Welcome and bond</td><td>1–3</td><td>Canções de chegada, rosto/voz do adulto e repetição do tema.</td><td>Ritual de abertura e fotos/objetos do tema.</td></tr><tr><td>2. Notice and explore</td><td>4–6</td><td>Olhar, ouvir, tocar e mover com materiais seguros.</td><td>Fotos curtas e registro de interesse.</td></tr><tr><td>3. Move and repeat</td><td>7–9</td><td>Brincadeiras corporais, imitação e refrões repetidos.</td><td>Pequena coleção sensorial da turma.</td></tr><tr><td>4. Share gently</td><td>10–12</td><td>Retomada do repertório, encontro breve com famílias e atividade para casa.</td><td>Colour Peekaboo Play + Colour Look-and-Find Card.</td></tr></tbody></table></div><div class="pbl-grid" style="margin-top:16px"><article class="pbl-card"><h3>Recursos necessários</h3><p>tecidos leves, objetos grandes e seguros, fitas, luz suave e cartões de cor.</p></article><article class="pbl-card"><h3>Rotina fixa semanal</h3><ul><li>Hello Song e acolhimento no colo/tapete.</li><li>Um estímulo principal por encontro.</li><li>Movimento ou gesto repetido.</li><li>Exploração segura e breve.</li><li>Goodbye Song e transição tranquila.</li></ul></article></div><div class="pbl-card" style="margin-top:16px"><h3>Planejamento de lesson plans</h3><p>As 12 semanas e as cinco aulas de cada semana serão detalhadas junto com a equipe pedagógica. Esta página já reserva a carga de <strong>60 encontros</strong> para o Term 3.</p></div></section><section class="section" id="estrategias"><div class="section-heading"><p class="eyebrow">Estratégias pedagógicas</p><h2>Princípios de cuidado</h2></div><div class="strategy-grid"><article class="strategy-card"><h3>Um estímulo por vez</h3><p>Evitar excesso de materiais, sons e comandos.</p></article><article class="strategy-card"><h3>Sem pressão</h3><p>O bebê pode observar antes de participar.</p></article><article class="strategy-card"><h3>Segurança</h3><p>Materiais grandes, laváveis e supervisionados.</p></article></div></section><section class="section" id="matriz"><div class="section-heading"><p class="eyebrow">Matriz anual</p><h2>Referência de planejamento</h2><p>Os detalhes mensais e os 180 lesson plans serão organizados em co-planejamento com a equipe.</p></div><div class="pbl-card"><p><strong>Carga anual:</strong> 3 Terms · 12 semanas por Term · 5 encontros por semana · 180 encontros curtos.</p></div></section><section class="section assessment-box" id="gerador-relatorio-mensal"><div class="section-heading"><p class="eyebrow">Registros mensais</p><h2>Observação breve e afetiva</h2><p>Os modelos de registro do Pre-K 1 serão configurados após a definição dos lesson plans.</p></div></section><section class="section assessment-box" id="gerador-report-card"><div class="section-heading"><p class="eyebrow">Report card</p><h2>Acompanhamento do percurso</h2><p>O report card será baseado em vínculo, escuta, exploração e participação corporal.</p></div></section><section class="section" id="materiais"><div class="section-heading"><p class="eyebrow">Materiais-base</p><h2>Kit pedagógico Pre-K 1</h2></div><div class="materials-grid"><article class="material-card"><h3>Músicas e livros</h3><p>Canções de rotina, livros cartonados e sons suaves.</p></article><article class="material-card"><h3>Exploração segura</h3><p>Objetos grandes, tecidos, fantoches, cartões e materiais laváveis.</p></article><article class="material-card"><h3>Registro</h3><p>Foto breve e anotação de observação do professor.</p></article></div></section></main><footer class="footer"><strong>Portal dos Professores Bilíngues · GSP</strong><span>Pre-K 1 · Matriz anual · Projeto Bilíngue 2027</span></footer><script>(function(){function setProject(p,o){p.classList.toggle('is-collapsed',!o);const h=p.querySelector('.pbl-hero');if(h)h.setAttribute('aria-expanded',o?'true':'false');const t=p.querySelector('.project-toggle');if(t)t.textContent=o?'Fechar':'Abrir'}function openProject(id){const p=document.getElementById(id);if(!p)return;document.querySelectorAll('.accordion-project').forEach(x=>setProject(x,false));setProject(p,true);p.scrollIntoView({behavior:'smooth',block:'start'})}document.querySelectorAll('.pbl-hero').forEach(h=>h.addEventListener('click',()=>{const p=h.closest('.accordion-project');setProject(p,p.classList.contains('is-collapsed'))}));document.querySelectorAll('a[href^="#projeto-"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openProject(a.getAttribute('href').slice(1))}));if(location.hash.startsWith('#projeto-'))openProject(location.hash.slice(1));})();</script></body></html>
