@@ -148,13 +148,13 @@
       "disciplines": [
         {
           "name": "Pre-K 1",
-          "stage": "Em construção: matriz anual e três projetos trimestrais para bebês de 0–1 ano.",
-          "localHtml": "pages/infantil-pre-k1.html?v=20261218-prek1-lesson-card-parity-v28",
+          "stage": "Matriz anual, projetos trimestrais, relatórios mensais e report cards observacionais para bebês de 0–1 ano.",
+          "localHtml": "pages/infantil-pre-k1.html?v=20261218-prek1-reports-v31",
           "resources": [
             {
               "type": "Página do portal",
               "label": "Abrir matriz anual Pre-K 1",
-              "url": "pages/infantil-pre-k1.html?v=20261218-prek1-lesson-card-parity-v28"
+              "url": "pages/infantil-pre-k1.html?v=20261218-prek1-reports-v31"
             }
           ]
         },
